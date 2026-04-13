@@ -1,0 +1,1529 @@
+/* =========================
+   1. VARIABLES Y CONFIGURACIÓN CORE
+========================= */
+:root {
+  --green-main: #7A9C8E;
+  --green-dark: #4B6B5A;
+  --pink-soft: #E8CFC7;
+  --beige-bg: #F7F5F2;
+  --text-main: #2D2D2D;
+  --text-soft: #7A7A7A;
+  --nav-height: 100px;
+}
+
+/* RESET GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { 
+  scroll-behavior: smooth;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* =========================
+   2. BODY: EL FONDO INFINITO (Capa Base)
+========================= */
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  color: var(--text-main);
+  background-color: var(--beige-bg);
+  
+  /* ESTO CREA LOS CÍRCULOS DE LUZ QUE VISTE EN TU CAPTURA */
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(122, 156, 142, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(232, 207, 199, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.5) 0%, transparent 80%);
+  background-attachment: fixed; /* Mantiene el fondo quieto mientras haces scroll */
+  
+  padding-top: var(--nav-height); 
+}
+
+section {
+  scroll-margin-top: var(--nav-height);
+  position: relative; /* Para manejo de capas posterior */
+}
+
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+/* =========================
+   3. ANIMACIONES GLOBALES
+========================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+  transform: translateY(0) !important;
+  opacity: 1 !important;
+}
+
+/* ============================================================
+   3. NAVBAR & MENU (DESKTOP) - INTEGRADO
+   ============================================================ */
+.nav {
+  /* Mantenemos tu fixed para seguimiento total */
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2000; /* Asegura estar por encima de los círculos del body */
+  
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--nav-height);
+  padding: 0 40px;
+  
+  /* Tu efecto Glassmorphism: Clave para la estética Piedy */
+  background: rgba(247, 245, 242, 0.75) !important; 
+  backdrop-filter: blur(15px) !important;
+  -webkit-backdrop-filter: blur(15px) !important;
+  
+  /* Separación sutil con el green-main que definiste */
+  border-bottom: 1px solid rgba(122, 156, 142, 0.15); 
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  
+  transition: all 0.3s ease;
+}
+
+/* Ajuste dinámico para scroll (Mantiene el aire visual) */
+.nav.scrolled {
+  height: 80px; 
+  background: rgba(247, 245, 242, 0.9) !important;
+}
+
+.logo img {
+  height: clamp(60px, 8vw, 80px); 
+  width: auto;
+  display: block;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-links li a {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--green-main);
+  text-decoration: none; /* Aseguramos limpieza */
+  position: relative;
+  transition: 0.3s;
+}
+
+/* Tu subrayado animado */
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background: var(--green-main);
+  transition: 0.3s;
+}
+
+.nav-links li a:hover::after { width: 100%; }
+
+/* Hamburger (Se activará en el bloque de Media Queries) */
+.hamburger {
+  display: none; 
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background-color: var(--green-main);
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* ============================================================
+   4. HERO & SECTIONS (ESCRITORIO) - INTEGRADO
+   ============================================================ */
+.hero { 
+  position: relative; 
+  width: 100%;
+  /* Sin fondo para dejar pasar los radial-gradients del body */
+  background: transparent;
+  min-height: 50vh; 
+  display: flex;
+  align-items: center;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+  gap: 40px;
+}
+
+/* Etiqueta SPA PREMIUM (Restauración exacta de color) */
+.hero-content .tag {
+  display: inline-block;
+  background-color: #f2d5d5; 
+  color: #4a4a4a;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 18px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+  text-transform: none;
+  letter-spacing: 0.5px;
+  animation: fadeUp 0.8s ease-out;
+}
+
+/* Título Principal */
+.hero-content h1 {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #2D2D2D;
+  margin-top: 15px;
+  font-size: clamp(40px, 5vw, 64px); /* Ajuste fluido */
+}
+
+/* El texto decorativo "en cada paso" */
+.hero-content .highlight {
+  font-family: 'Great Vibes', cursive !important;
+  color: var(--green-main); 
+  font-size: 1.3em;
+  display: block;
+  margin-top: 5px;
+}
+
+.hero-content p {
+  font-size: 17px !important;
+  line-height: 1.7 !important;
+  color: var(--text-soft) !important;
+  margin-bottom: 30px !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-weight: 400 !important;
+}
+
+/* ESTRUCTURA DE IMÁGENES (EL CORAZÓN VISUAL) */
+.hero-images {
+  position: relative; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeUp 1s ease-out;
+  z-index: 5 !important;
+}
+
+.img-main {
+  width: 100%;
+  max-width: 450px; 
+  height: auto;
+  /* Tu curvatura característica */
+  border-radius: 40px 120px 40px 120px;
+  z-index: 2;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+/* LA IMAGEN FLOTANTE (EL CÍRCULO) */
+.img-float {
+  position: absolute; 
+  bottom: -30px;      
+  right: -30px;       
+  width: 200px;       
+  height: 200px;
+  border-radius: 50%;
+  border: 8px solid white;
+  box-shadow: 0 15px 45px rgba(0,0,0,0.15);
+  z-index: 3;         
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  background: white; /* Por si el video tarda en cargar */
+}
+
+.img-float video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%; /* Asegura que el video también sea circular */
+}
+
+.img-float:hover {
+  transform: scale(1.1) rotate(3deg);
+}
+
+/* ANIMACIONES RESTAURADAS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* ============================================================
+   5. EXPERIENCE - INTEGRADO (CONEXIÓN FLUIDA)
+   ============================================================ */
+.experience {
+  /* Margen negativo para solapar con el Hero */
+  margin-top: -60px !important; 
+  padding: clamp(60px, 8vw, 100px) 20px;
+  border-radius: 80px 80px 0 0;
+  
+  /* Transparencia optimizada para Piedy */
+  background: rgba(255, 255, 255, 0.35) !important;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-top: 1px solid rgba(255,255,255,0.4);
+  
+  position: relative;
+  z-index: 1 !important;
+  background-color: white; /* Esto asegura que el fondo de Experience tape el fondo del body y no al Hero */
+  overflow: hidden;
+}
+
+.experience-container {
+  display: flex !important;
+  flex-direction: row-reverse !important; /* Imagen a la derecha, Texto a la izquierda */
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 80px; 
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px 100px 20px !important;
+}
+
+/* IMAGEN Y FONDOS DECORATIVOS */
+.experience-image {
+  flex: 1;
+  max-width: 550px; 
+  order: 2 !important; 
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  width: 50%;
+}
+
+#exp-img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  z-index: 2;
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.experience-image:hover #exp-img {
+  transform: scale(1.05);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+}
+
+/* Círculos decorativos internos (Suman al fondo rosa del body) */
+.experience-bg-pink, 
+.experience-bg-green {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.experience-bg-pink {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, var(--pink-soft), transparent);
+  opacity: 0.18; bottom: -120px; left: -120px;
+}
+
+.experience-bg-green {
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, var(--green-main), transparent);
+  opacity: 0.12; bottom: -100px; right: -100px;
+}
+
+/* TEXTO DE EXPERIENCIA */
+.experience-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  flex: 1;
+  width: 50%;
+  max-width: 500px;
+  margin-top: -50px; /* Tu ajuste de altura */
+  text-align: left !important;
+}
+
+.experience-text h2 {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: clamp(48px, 6vw, 72px) !important;
+  font-weight: 300 !important;
+  line-height: 1.1;
+  letter-spacing: 2px !important;
+  margin-bottom: 30px;
+  position: relative;
+  padding-left: 25px; 
+  color: var(--pink-soft); 
+  filter: brightness(0.7); /* Oscurece el rosa para legibilidad */
+  margin-top: 0 !important;
+}
+
+/* La barra lateral rosa/verde (Vertical) */
+.experience-text h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15%;
+  width: 4px;
+  height: 70%;
+  background: var(--pink-soft);
+  opacity: 0.6;
+  border-radius: 10px;
+}
+
+.experience-text p {
+  font-size: 17px !important;
+  line-height: 1.7 !important;
+  color: var(--text-soft) !important;
+  margin-bottom: 30px !important;
+  text-transform: none !important;
+  font-weight: 400 !important;
+}
+
+/* RESPONSIVE EXPERIENCE */
+@media (max-width: 1024px) {
+  .experience-container {
+    flex-direction: column !important; 
+    text-align: center !important;
+    gap: 40px;
+    padding-top: 20px !important;
+  }
+
+  .experience-text {
+    max-width: 100%;
+    width: 100%;
+    text-align: center !important;
+    margin-top: 0;
+  }
+
+  .experience-text h2 {
+    padding-left: 0;
+    text-align: center !important;
+  }
+
+  .experience-text h2::before {
+    display: none;
+  }
+
+  #exp-img {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+}
+
+/* ============================================================
+   6. SERVICES - INTEGRADO (FLUJO DE CAPAS ESCALONADO)
+   ============================================================ */
+.services {
+  /* CAMBIO CLAVE: Solape sobre Experience */
+  margin-top: -80px !important; 
+  padding: clamp(80px, 10vw, 120px) 20px;
+  border-radius: 80px 80px 0 0;
+  
+  /* Tu Glassmorphism optimizado */
+  background: rgba(255, 255, 255, 0.3) !important;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-top: 1px solid rgba(255,255,255,0.4);
+  
+  position: relative;
+  z-index: 6; /* Un nivel por encima de Experience (5) */
+  overflow: visible; /* Para que el título cursivo y luces no se corten */
+}
+
+/* Tus luces decorativas de sección */
+.services::before,
+.services::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.services::before {
+  width: 500px; height: 500px;
+  top: -150px; right: -150px;
+  background: radial-gradient(circle, rgba(122,156,142,0.12), transparent 70%);
+  filter: blur(60px);
+  z-index: 0;
+}
+
+.services::after {
+  width: 400px; height: 400px;
+  bottom: -150px; left: -150px;
+  background: radial-gradient(circle, rgba(232,207,199,0.15), transparent 70%);
+  filter: blur(60px);
+  z-index: 0;
+}
+
+.section-title {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: clamp(48px, 6vw, 72px) !important;
+  font-weight: 300 !important;
+  line-height: 1.1;
+  letter-spacing: 2px !important;
+  margin-bottom: 50px; 
+  position: relative;
+  text-align: center;
+  color: var(--green-main) !important;
+  z-index: 2;
+}
+
+/* GRID DE 4 COLUMNAS (Ajuste técnico para evitar desbordamiento) */
+.services-grid {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  /* Respetamos tu min-width de 180px */
+  grid-template-columns: repeat(4, minmax(180px, 1fr)); 
+  gap: 30px; 
+  padding: 0 clamp(20px, 4vw, 60px); 
+  justify-content: center;
+  align-items: stretch;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+}
+
+/* CARD DE SERVICIO (Tu diseño original de Piedy) */
+.service-card {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto;
+  padding: 30px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: visible;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Efectos de luz interna de las cards */
+.service-card::before,
+.service-card::after {
+  content: "";
+  position: absolute;
+  width: 180px; height: 180px;
+  top: 50%;
+  transform: translateY(-50%);
+  filter: blur(50px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.service-card::before {
+  left: -60px;
+  background: radial-gradient(circle, rgba(232, 207, 199, 0.25), transparent 70%);
+}
+
+.service-card::after {
+  right: -60px;
+  background: radial-gradient(circle, rgba(122, 156, 142, 0.35), transparent 70%);
+}
+
+.service-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.12);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.service-card p {
+  font-size: 15px;
+  color: var(--text-soft);
+  line-height: 1.6;
+  max-width: 300px;
+  position: relative;
+  z-index: 2;
+}
+
+.service-img {
+  width: 100%; 
+  max-width: 200px;
+  height: auto;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.service-img img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* RESPONSIVE SERVICES */
+@media (max-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2x2 en tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: 1fr; /* 1 columna en móvil */
+        gap: 40px;
+    }
+}
+
+/* ============================================================
+   7. BENEFITS - INTEGRADO (GRADIENTES Y FORMAS ORGÁNICAS)
+   ============================================================ */
+.benefits {
+  width: 100%;
+  padding: clamp(80px, 10vw, 140px) 0;
+  /* Solape técnico sobre Services */
+  margin-top: -80px !important; 
+  
+  /* Tu gradiente de fondo adaptado con opacidad para el círculo rosa global */
+  background: linear-gradient(
+    to bottom, 
+    rgba(247, 245, 242, 0.4) 0%, 
+    rgba(243, 235, 230, 0.7) 50%, 
+    rgba(247, 245, 242, 0.4) 100%
+  ) !important;
+  
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255,255,255,0.4);
+  
+  position: relative;
+  z-index: 7; /* Un nivel por encima de Services (6) */
+  overflow: hidden;
+}
+
+/* Tus luces decorativas de Benefits */
+.benefits::before,
+.benefits::after {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.benefits::before {
+  top: -200px;
+  left: -200px;
+  background: radial-gradient(circle, var(--pink-soft), transparent);
+  opacity: 0.25;
+}
+
+.benefits::after {
+  bottom: -200px;
+  right: -200px;
+  background: radial-gradient(circle, var(--green-main), transparent);
+  opacity: 0.15;
+}
+
+.benefits-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 80px auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.benefits-header h2 {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: clamp(48px, 6vw, 72px) !important;
+  font-weight: 300 !important;
+  line-height: 1.1;
+  letter-spacing: 2px !important;
+  margin-bottom: 30px;
+  text-align: center;
+  color: var(--pink-soft) !important;
+  filter: brightness(0.7) !important; /* El rosa oscurecido de tu ajuste */
+}
+
+.benefits-header p {
+  color: var(--text-soft);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* GRID DE BENEFICIOS */
+.benefits-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(40px, 6vw, 100px);
+  padding: 0 clamp(40px, 8vw, 120px);
+  justify-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.benefit {
+  width: 100%;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.benefit:hover {
+  transform: translateY(-10px) scale(1.04);
+}
+
+/* LA IMAGEN CON EL FONDO ORGÁNICO "MANCHADO" */
+.benefit-img {
+  position: relative;
+  width: clamp(180px, 14vw, 260px);
+  height: clamp(180px, 14vw, 260px);
+  margin-bottom: 50px;
+}
+
+.benefit-img::before {
+  content: "";
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  /* Tus colores originales de la mancha */
+  background: radial-gradient(circle at 30% 30%, #dbe8e2, transparent 60%),
+              radial-gradient(circle at 70% 70%, #e8cfc7, transparent 60%);
+
+  /* Forma irregular característica */
+  border-radius: 60% 40% 55% 45%;
+  top: -5%;
+  left: -5%;
+  transform: translate(10px, 10px);
+  z-index: 0;
+  opacity: 0.6;
+}
+
+.benefit-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+}
+
+/* TEXTO DE BENEFICIOS */
+.benefit h3 {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: clamp(30px, 3vw, 38px);
+  letter-spacing: 2px !important;
+  font-weight: 300 !important;
+  color: var(--green-main);
+  margin-bottom: 20px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.benefit p {
+  font-size: 15px;
+  color: var(--text-soft);
+  max-width: 240px;
+  line-height: 1.6;
+}
+
+/* RESPONSIVE BENEFITS */
+@media (max-width: 1024px) {
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .benefits-grid {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+}
+
+/* ============================================================
+   8. CTA INTEGRADO - EL BOTÓN MAESTRO
+   ============================================================ */
+.cta-section {
+  /* Espaciado responsivo para separar de Benefits */
+  margin-top: clamp(60px, 8vw, 120px);
+  text-align: center;
+  padding: 0 20px;
+  position: relative;
+  z-index: 8;
+  /* Mantenemos el fondo transparente para ver el círculo rosa del body */
+  background: transparent;
+}
+
+.cta-section h3 {
+  font-family: 'Playfair Display', serif !important;
+  font-size: clamp(28px, 3vw, 42px);
+  color: var(--text-main);
+  margin-bottom: 20px;
+  font-weight: 300 !important;
+}
+
+.cta-section p {
+  color: var(--text-soft);
+  font-size: 16px;
+  margin-bottom: 30px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* BOTÓN ESTILO CÁPSULA PIEDY */
+.cta-section .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  
+  /* Separación del texto superior */
+  margin-top: 25px;
+
+  /* Forma de cápsula igual al tag del hero */
+  padding: 12px 32px; /* Un pelín más de aire para el click */
+  border-radius: 50px; 
+  
+  /* Identidad Piedy */
+  background: var(--green-main); 
+  color: #ffffff !important;
+  border: 1px solid var(--green-main);
+  
+  /* Tipografía técnica */
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  
+  /* Efecto de elevación suave */
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(122, 156, 142, 0.2);
+}
+
+.cta-section .btn:hover {
+  background: var(--green-dark); 
+  border-color: var(--green-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Estilo para el icono (FontAwesome u otros) */
+.cta-section .btn i {
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.cta-section .btn:hover i {
+  transform: translateX(4px); /* Animación de flecha al pasar el mouse */
+}
+
+/* ============================================================
+   9. CONTACT & RITUAL - INTEGRADO (GLASSMORPHISM PREMIUM)
+   ============================================================ */
+.contact {
+  padding: clamp(80px, 10vw, 140px) 20px;
+  /* Eliminamos el fondo sólido para que respire con el body */
+  background: transparent !important;
+  position: relative;
+  z-index: 9;
+  overflow: hidden;
+}
+
+.contact-ritual-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  
+  /* Transparencia sutil para el efecto Piedy */
+  background: rgba(255, 245, 245, 0.5) !important; 
+  
+  /* Efecto Glassmorphism (Incluye fix para Safari) */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  
+  border-radius: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.05);
+  
+  display: flex;
+  align-items: stretch; /* Asegura que la imagen y texto midan lo mismo */
+  overflow: hidden;
+  position: relative;
+}
+
+/* BLOQUE DE TEXTO */
+.contact-content-block {
+  flex: 1;
+  padding: 60px clamp(30px, 5vw, 80px);
+  z-index: 2;
+}
+
+.contact-main-title {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: clamp(48px, 6vw, 72px) !important;
+  font-weight: 300 !important;
+  line-height: 1.1;
+  letter-spacing: 2px !important;
+  margin-bottom: 25px !important;
+  color: var(--green-main) !important;
+  text-align: left !important; /* Alineado al texto del ritual */
+}
+
+.contact-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: var(--text-soft);
+  margin-bottom: 40px;
+  max-width: 450px;
+  line-height: 1.6;
+}
+
+/* ÍTEMS DE RITUAL */
+.contact-ritual-items {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  margin-top: 20px;
+}
+
+.ritual-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.icon-frame {
+  width: 50px;
+  height: 50px;
+  background: #fdf3f3;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 5px 15px rgba(232, 207, 199, 0.2);
+}
+
+.icon-frame img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.ritual-details h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ritual-details p {
+  font-size: 15px;
+  color: var(--text-soft);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* BLOQUE DE IMAGEN - NÍTIDO CON GRADIENTE SUAVE */
+.contact-image-frame {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-height: 100%;
+}
+
+/* Tu efecto de "humo sutil" ajustado para no tapar la cara/acción de la foto */
+.contact-image-frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top left, 
+    rgba(253, 250, 248, 0.6) 0%, 
+    rgba(253, 250, 248, 0) 40%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.contact-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  /* Eliminamos el border-radius interno para que encaje perfecto en el wrapper */
+  display: block;
+}
+
+/* RESPONSIVE CONTACT */
+@media (max-width: 1024px) {
+  .contact-ritual-wrapper {
+    flex-direction: column;
+    border-radius: 30px;
+  }
+  
+  .contact-image-frame {
+    width: 100%;
+    height: 350px;
+    order: -1; /* Imagen arriba en tablets/móvil */
+  }
+
+  .contact-content-block {
+    padding: 40px 25px;
+  }
+
+  .contact-main-title {
+    text-align: center !important;
+  }
+}
+
+/* ============================================================
+   10. MAPA - INTEGRADO (CONEXIÓN FLUIDA AL FOOTER)
+   ============================================================ */
+section.map {
+  /* Solape sutil sobre la sección anterior */
+  margin-top: -60px !important;
+  padding: 80px 20px 60px 20px !important;
+  
+  /* Transparencia para no bloquear el fondo global */
+  background: transparent !important;
+  
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 9;
+  clear: both;
+}
+
+/* Título del Mapa (Sincronizado con el estilo Piedy) */
+section.map h2.section-title {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: clamp(42px, 5vw, 62px) !important; /* Un pelín más grande para consistencia */
+  color: var(--green-dark) !important;
+  margin-top: 0 !important; 
+  margin-bottom: 40px !important;
+  text-align: center;
+  width: 100%;
+  font-weight: 300 !important;
+  letter-spacing: 1px;
+}
+
+/* Contenedor del Mapa */
+.map-container {
+  position: relative;
+  width: 90%; 
+  max-width: 1200px; 
+  margin: 0 auto !important; 
+  height: 450px !important; 
+  border-radius: 20px;
+  overflow: hidden;
+  
+  /* Efecto de elevación sutil */
+  box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* Un ligero filtro para que el mapa no brille más que el diseño */
+  filter: grayscale(0.2) contrast(1.1);
+}
+
+/* Ajuste para Móvil */
+@media (max-width: 768px) {
+    section.map {
+        margin-top: 0 !important;
+        padding-top: 40px !important;
+    }
+    
+    .map-container {
+        width: 100%;
+        height: 350px !important;
+        border-radius: 15px;
+    }
+}
+
+/* ============================================================
+   FOOTER MINIMALISTA (SIN LOGO)
+   ============================================================ */
+footer {
+  position: relative;
+  z-index: 10;
+  padding: 25px 40px !important; 
+  background: rgba(247, 245, 242, 0.9) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(122, 156, 142, 0.1);
+  width: 100%;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row !important;
+  justify-content: space-between; /* Redes a un lado, texto al otro */
+  align-items: center;
+}
+
+/* Contenedor de Redes */
+.social-links {
+  display: flex !important;
+  gap: 15px !important;
+  margin: 0 !important;
+}
+
+.social-circle {
+  width: 38px !important;
+  height: 38px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  background-color: #ffffff !important;
+  border-radius: 50% !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05) !important;
+  color: #333333 !important;
+  text-decoration: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.social-circle:hover {
+  transform: translateY(-3px);
+  background-color: #ad8585 !important;
+  color: #ffffff !important;
+}
+
+/* Texto de Copyright / Legal */
+.footer-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px !important;
+  color: var(--text-soft);
+  letter-spacing: 0.5px;
+  margin: 0 !important;
+  opacity: 0.8;
+}
+
+/* Ajuste para Móvil: Apilado centrado */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column !important;
+    gap: 15px;
+    text-align: center;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+  .footer-content {
+    flex-direction: column !important;
+    text-align: center;
+    gap: 20px;
+  }
+  .footer-right {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+/* ============================================================
+   12. BOTÓN FLOTANTE WHATSAPP - INTERACTIVO
+   ============================================================ */
+.piedy-whatsapp-fix {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 99999; /* Máxima prioridad sobre cualquier capa */
+  text-decoration: none !important;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.piedy-whatsapp-fix:hover {
+  transform: scale(1.05);
+}
+
+.wa-pill {
+  display: flex;
+  align-items: center;
+  background: #25D366; /* Verde oficial WhatsApp */
+  padding: 6px 6px 6px 20px;
+  border-radius: 50px;
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+  transition: all 0.4s ease;
+}
+
+.wa-label {
+  color: white !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin-right: 12px;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Efecto de expansión al pasar el mouse */
+.piedy-whatsapp-fix:hover .wa-label {
+  max-width: 200px;
+  opacity: 1;
+}
+
+.wa-icon {
+  width: 45px;
+  height: 45px;
+  background: white; 
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.wa-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: #25D366;
+}
+
+/* ============================================================
+   13. REPOSITORIO DE ANIMACIONES (FINAL)
+   ============================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* Optimización para móviles del botón flotante */
+@media (max-width: 768px) {
+  .piedy-whatsapp-fix {
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .wa-label {
+    display: none; /* En móvil es mejor dejar solo el icono para no tapar contenido */
+  }
+  
+  .wa-pill {
+    padding: 6px;
+  }
+}
+
+/* ==========================================================================
+   PIEDY - AJUSTES FINALES DE PRECISIÓN (ESCRITORIO)
+   ========================================================================== */
+
+@media (min-width: 769px) {
+    /* 1. Forzamos el tamaño de impacto en Web */
+    .hero-content h1 {
+        font-size: 64px !important; 
+        letter-spacing: -1px;
+        margin-top: 20px;
+        margin-bottom: 15px;
+    }
+
+    /* 2. Ajuste de jerarquía para el texto cursivo y párrafo */
+    .hero-content .highlight {
+        font-size: 1.4em !important;
+        margin-top: 10px;
+    }
+    
+    .hero-content p {
+        max-width: 520px; /* Evita que el texto se estire demasiado en monitores anchos */
+    }
+
+    /* 3. El "Floating Circle" con tus medidas exactas de seguridad */
+    .img-float {
+        width: 180px !important;
+        height: 180px !important;
+        bottom: -30px !important;
+        right: -30px !important;
+        border-width: 6px !important; /* Más fino y elegante para 180px */
+    }
+}
+
+/* ==========================================================================
+   PIEDY - OPTIMIZACIÓN MÓVIL CRÍTICA (max-width: 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* 1. INTERFAZ Y NAVEGACIÓN */
+    .cursor-aura { display: none !important; }
+
+    .nav {
+        height: 70px !important;
+        padding: 0 20px !important;
+        background: rgba(253, 252, 251, 0.95) !important;
+        backdrop-filter: blur(10px);
+    }
+
+    .logo img { height: 45px !important; width: auto !important; }
+
+    /* Menú Hamburguesa e Interacción */
+/* ============================================================
+   4. NAVBAR MÓVIL - MEJORA SEÑORIAL (SPA PREMIUM)
+   ============================================================ */
+    .hamburger {
+        display: flex !important; /* Activamos el botón */
+        z-index: 2100;
+    }
+
+    /* Animación del Hamburger a "X" al abrir */
+    .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* EL MENÚ SEÑORIAL */
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Oculto por defecto */
+        width: 100%;
+        height: 100vh;
+        
+        /* Glassmorphism mejorado tipo Piedy */
+        background: rgba(247, 245, 242, 0.92) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+        
+        flex-direction: column !important;
+        justify-content: center;
+        align-items: center;
+        gap: 40px !important;
+        transition: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+        z-index: 2050;
+    }
+
+    .nav-links.active {
+        right: 0; /* Desliza elegantemente */
+    }
+
+    /* TIPOGRAFÍA DE ALTA GAMA PARA EL MENÚ */
+    .nav-links li a {
+        font-family: 'Playfair Display', serif !important; /* Estilo Señorial */
+        font-size: 32px !important;
+        letter-spacing: 2px;
+        color: var(--green-main) !important;
+        transition: 0.3s;
+    }
+
+    /* Decoración sutil al final del menú */
+    .nav-links::after {
+        content: "PIEDY COSMETIC";
+        position: absolute;
+        bottom: 60px;
+        font-family: 'Inter', sans-serif;
+        font-size: 11px;
+        letter-spacing: 6px;
+        color: var(--green-main);
+        opacity: 0.4;
+    }
+
+    /* 2. REESTRUCTURACIÓN DEL HERO (SUBIR CONTENIDO) */
+/* 1. RESET DEL HERO (SUBIR CONTENIDO AL NAV) */
+    .hero {
+        height: auto !important;
+        min-height: auto !important; /* Cambiado a auto para evitar espacios vacíos */
+        padding: 20px 0 0 0 !important; /* Espacio mínimo para el Header */
+        display: block !important;
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    .hero-container {
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 10px 20px 0 !important; /* Reducido para acercar al Nav */
+        gap: 5px !important;
+        text-align: center;
+        padding-bottom: 0 !important;
+    }
+
+    /* 2. AJUSTE DE TEXTO */
+    .hero-content h1 {
+        font-size: 36px !important;
+        line-height: 1.1 !important;
+        margin: 0 0 10px 0 !important;
+    }
+
+    .hero-content .tag {
+        margin: 0 0 10px 0 !important;
+    }
+
+    .hero-content p {
+        margin: 0 auto 15px !important;
+        font-size: 16px !important;
+        max-width: 95%;
+    }
+
+    /* 3. EL CONTENEDOR DE LA IMAGEN (BAJÁNDOLO RESPECTO AL TEXTO) */
+    .hero-images {
+        display: block !important;
+        width: 260px !important;
+        /* Consolidado: 40px arriba para separar del texto, 0 abajo para evitar el hueco */
+        margin: 40px auto 0 !important; 
+        position: relative;
+    }
+
+    .img-main { 
+        border-radius: 30px 80px 30px 80px !important; 
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    /* 4. EL CÍRCULO FLOTANTE */
+    .img-float {
+        width: 105px !important; 
+        height: 105px !important;
+        bottom: -20px !important;
+        right: -10px !important;
+        border: 5px solid white !important;
+        z-index: 10 !important;
+        position: absolute !important;
+    }
+
+    /* 3. EXPERIENCE & SERVICES (ELIMINANDO EL HUECO BLANCO) */
+    .experience {
+        margin-top: -85px !important; /* Solape perfecto con la imagen del Hero */
+        padding-top: 100px !important; 
+        overflow: visible !important;
+        background: rgba(255, 255, 255, 0.45) !important;
+        border-radius: 60px 60px 0 0 !important;
+    }
+
+    .experience-text h2 {
+        font-size: 38px !important;
+        line-height: 1.2 !important;
+        margin-top: 10px !important;
+    }
+
+    .services, .benefits {
+        padding-top: 60px !important;
+        text-align: center !important; /* Centra los títulos de sección */
+    }
+
+    /* Grid a Flex para control total en móviles */
+    .services-grid, .benefits-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important; /* Centra las cards horizontalmente */
+        gap: 30px !important;
+    }
+
+    .service-card, .benefit {
+        width: 100% !important;
+        max-width: 320px !important;
+        padding: 25px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important; /* Centra imagen y texto dentro de la card */
+        text-align: center !important;  /* Asegura que el párrafo se centre */
+    }
+
+    .service-img, .benefit-img {
+        margin: 0 auto 15px !important; /* Centra el contenedor de la imagen */
+        display: flex;
+        justify-content: center;
+    }
+
+    .service-card p, .benefit p {
+        margin: 0 auto !important; /* Centra el bloque de texto */
+        width: 100%;
+    }
+
+    /* 4. MAPA Y CONTACTO */
+    section.map { padding-top: 40px !important; }
+    
+    .map-container {
+        width: 100%;
+        height: 320px !important;
+        margin: 20px auto !important;
+    }
+
+    /* WHATSAPP MÓVIL (LIMPIEZA VISUAL) */
+    .wa-label { display: none !important; }
+    .wa-pill { padding: 0; background: transparent; box-shadow: none; }
+    .wa-icon { 
+        width: 60px; height: 60px; 
+        background: #25D366; 
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .wa-icon svg path { fill: white !important; }
+}
+
+/* 5. EL CURSOR (SOLO PARA DESKTOP) */
+@media (min-width: 769px) {
+    .cursor-aura {
+        width: 35px; height: 35px;
+        background: rgba(173, 133, 133, 0.1);
+        border: 1px solid rgba(173, 133, 133, 0.2);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+    }
+}
